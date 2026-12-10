@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>朝6時から、15分のトレーニング｜よしおか整骨院（大阪市大正区鶴町）</title>
+<meta name="description" content="よしおか整骨院（大阪市大正区鶴町）で、電磁パルスの機器「テスラインパクト」を使ったトレーニング。月〜土は朝6時から受付、予約制。お試し15分 1,000円（税込）。">
+<meta name="theme-color" content="#EAE4F3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@200;300;400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EAE4F3;                 /* スクロールで 夜明け前のラベンダー → 朝の空 に変わる（JS） */
+  --ink:#2D2433;                /* 文字だけに使う。面には使わない */
+  --ink2:#6E6172;
+  --ink3:#A497A6;
+  --hair:rgba(45,36,51,.15);
+  --line:rgba(45,36,51,.42);
+  --coral:#E8573A;
+  --coral-d:#D2472B;            /* ボタン（白文字とのコントラスト 4.5） */
+  --mikan:#F39A3D;
+  --sun:#FFD596;
+  --glass:rgba(255,255,255,.55);
+  --mono:"Azeret Mono",ui-monospace,Menlo,monospace;
+  --sans:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;
+  --pad:20px;
+  --rail:0px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:#EAE4F3 linear-gradient(to bottom,#EAE4F3 0,#F4E3EC 8%,#FCE4D8 19%,#FFEDDC 36%,#FFF6E8 56%,#F3F6F0 78%,#E6F1F9 100%)}
+body{margin:0;background:transparent;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.9;letter-spacing:.02em;font-weight:500;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:auto-phrase}
+::selection{background:#FBD3C3}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p,dl,dd,ol,ul,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+.w{display:inline-block}
+.nw{white-space:nowrap}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.full{width:100vw;margin-left:calc(50% - 50vw)}
+
+/* ---------- 上の帯 ---------- */
+.strip{position:relative;z-index:5}
+.strip .wrap{display:flex;align-items:baseline;gap:14px;height:46px;border-bottom:1px solid var(--line)}
+.strip b{font-weight:700;font-size:15px;letter-spacing:.06em}
+.strip .place{font-size:12px;color:var(--ink2)}
+.strip .clock{margin-left:auto;font-size:12px;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.strip .clock i{width:9px;height:9px;flex:none;background:var(--coral);transform:translateY(-1px);box-shadow:inset 0 0 0 1px rgba(45,36,51,.35)}
+.strip .clock .mono{color:var(--ink);font-size:14px;font-weight:500}
+.strip .tel{display:none}
+
+/* ---------- 最初の画面 ---------- */
+.hero{position:relative;padding-bottom:40px}
+.lab{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink2);letter-spacing:.08em}
+.lab::before{content:"";width:8px;height:8px;background:var(--coral);flex:none}
+.hero .lab{margin-top:18px}
+.big{font-family:var(--mono);font-weight:200;font-variant-numeric:tabular-nums;letter-spacing:-.04em;line-height:.84;display:block;white-space:nowrap;position:relative;z-index:2}
+.hero .big{font-size:clamp(104px,30vw,330px);margin:8px 0 0 -.05em}
+.fc{display:inline-block;position:relative}
+.fc.flip{animation:flip .09s linear}
+@keyframes flip{0%{transform:scaleY(1)}50%{transform:scaleY(.55)}100%{transform:scaleY(1)}}
+.big .fc::after{content:"";position:absolute;left:4%;right:4%;top:52%;height:2px;background:rgba(255,248,240,.9)}
+.big .colon{display:inline-block;width:.46em;text-align:center;margin:0 -.02em 0 -.06em;color:var(--coral)}
+
+/* 地平線（波形）と、その後ろから上がる朝日 */
+.hz{position:relative;overflow-x:clip}
+.sky{position:absolute;left:calc(50% - 50vw);width:100vw;bottom:calc(100% - 28px);height:min(560px,140vw);overflow:hidden;pointer-events:none;z-index:0;
+  background:linear-gradient(to bottom,rgba(255,255,255,0) 0,rgba(253,214,204,0) 30%,rgba(253,214,200,.55) 82%,rgba(255,206,170,.8) 100%)}
+.sun{position:absolute;left:var(--sx,72%);bottom:0;width:min(150vw,1100px);aspect-ratio:1;transform:translate(-50%,50%);border-radius:50%;
+  background:radial-gradient(closest-side,#FFE7B8 0,#FFD596 9%,#FDBE8E 15%,rgba(250,170,140,.62) 30%,rgba(246,170,170,.24) 52%,rgba(236,190,215,0) 76%)}
+.sun::after{content:"";position:absolute;left:50%;top:50%;width:13%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#FFF4DA 0,#FFE2A8 55%,rgba(255,214,150,0) 100%)}
+.rise .sun{animation:rise 2.8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{transform:translate(-50%,72%);opacity:.35}to{transform:translate(-50%,50%);opacity:1}}
+.below{position:absolute;left:calc(50% - 50vw);width:100vw;top:28px;height:120px;pointer-events:none;z-index:0;background:linear-gradient(to bottom,rgba(255,214,170,.45),rgba(255,214,170,0))}
+
+.wave{position:relative;z-index:1;display:block;width:100%;height:56px;overflow:visible}
+.wave path{fill:none;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.wave .base{stroke:var(--line)}
+.wave .sig{stroke:var(--coral)}
+
+.hz-in{position:relative;z-index:2}
+.hero .machine{position:absolute;right:calc(var(--pad) * -1 - 4vw);top:-50px;width:45vw;-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 99%);mask-image:linear-gradient(to bottom,#000 80%,transparent 99%);max-width:none;height:auto;z-index:-1;pointer-events:none}
+.hero h1{font-size:29px;line-height:1.38;font-weight:900;letter-spacing:.01em;font-feature-settings:"palt";width:58%;margin-top:2px}
+.hp{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;margin-top:14px;font-size:12px;color:var(--ink2);line-height:1.4}
+.hp b{font-family:var(--mono);font-weight:400;font-size:32px;letter-spacing:-.02em;color:var(--coral-d);line-height:1.1}
+.hp b span{font-family:var(--sans);font-size:14px;font-weight:700;margin-left:2px;letter-spacing:0}
+.hp em{font-style:normal;color:var(--ink);font-weight:700;font-size:13px}
+
+/* ボタン */
+.cta{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:space-between;gap:12px;height:58px;padding:0 18px;background:var(--coral-d);color:#fff;text-decoration:none;font-weight:700;font-size:16.5px;letter-spacing:.06em;border-radius:2px;min-width:288px;transition:background .15s;box-shadow:0 10px 24px -12px rgba(210,71,43,.7)}
+.btn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--mikan);border-radius:0 0 2px 2px}
+.btn:hover{background:#BF3E24}
+.btn .ic{width:16px;height:16px;flex:none}
+.btn .t{display:flex;align-items:center;gap:10px}
+.btn .ar{width:34px;height:10px;flex:none;transition:transform .2s}
+.btn:hover .ar{transform:translateX(4px)}
+.btn .ar path{fill:none;stroke:#fff;stroke-width:1.5}
+.tl{font-size:13.5px;color:var(--ink2);text-decoration:none;line-height:1.5}
+.tl b{display:inline-block;font-family:var(--mono);font-weight:500;color:var(--ink);font-size:16px;border-bottom:1px solid var(--coral);padding-bottom:1px;margin-left:6px;letter-spacing:0}
+.tl:hover b{color:var(--coral-d)}
+
+/* いまの時刻の行 */
+.now{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-top:20px;padding:9px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;line-height:1.7}
+.now .k{font-size:11px;letter-spacing:.1em;color:var(--ink2);display:inline-flex;align-items:center;gap:6px}
+.now .k i{width:8px;height:8px;background:var(--coral);box-shadow:inset 0 0 0 1px rgba(45,36,51,.35)}
+.now .v{font-family:var(--mono);font-weight:500;font-size:15px}
+.now .st{font-weight:700}
+.now .st.open{color:var(--coral-d)}
+.now:empty{display:none}
+
+.hero .info{margin-top:30px}
+.hero .lead{font-size:15px;line-height:1.95;max-width:32em}
+
+/* 時刻表の行（dl） */
+.rows{border-top:1px solid var(--line)}
+.rows>div{display:grid;grid-template-columns:4.6em 1fr;align-items:baseline;gap:10px;padding:9px 0 8px;border-bottom:1px solid var(--hair)}
+.rows dt{font-size:12px;color:var(--ink2);letter-spacing:.06em}
+.rows dd{font-size:15px;font-weight:700}
+.rows dd .mono{font-weight:500;font-size:15px}
+.rows dd small{display:block;font-size:12px;font-weight:500;color:var(--ink2);line-height:1.6}
+.hero .rows{margin-top:20px}
+
+/* ---------- セクション ---------- */
+.sec{position:relative;padding:48px 0 56px}
+.bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:10px;font-size:12px;letter-spacing:.08em;color:var(--ink2)}
+.bar .l{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700}
+.bar .l::before{content:"";width:8px;height:8px;background:var(--sq,var(--coral));flex:none}
+.bar .r{font-family:var(--mono);letter-spacing:0;text-align:right}
+.sec .grid{display:grid;grid-template-columns:minmax(0,1fr);column-gap:32px}
+.sec h2{font-size:clamp(23px,7.2vw,27px);line-height:1.45;font-weight:900;font-feature-settings:"palt";letter-spacing:.01em;margin-top:28px}
+.sec .aside{font-size:14px;color:var(--ink2);margin-top:14px;line-height:1.85}
+.body{margin-top:28px}
+.p{font-size:15.5px;line-height:2}
+.p+.p{margin-top:1em}
+.note{font-size:12px;line-height:1.8;color:var(--ink2);margin-top:14px}
+
+/* 受付時刻表：左の色は、その時刻の空の色 */
+.tt{width:100%;border-collapse:collapse;font-size:13px}
+.tt th{font-weight:700;font-size:12px;letter-spacing:.06em;text-align:left;padding:0 0 8px;border-bottom:1px solid var(--line)}
+.tt th:first-child{width:3.6em}
+.tt th small{display:block;font-weight:500;color:var(--ink2);font-size:11px;letter-spacing:.02em}
+.tt td{border-bottom:1px solid var(--hair);padding:0;height:34px;vertical-align:middle;position:relative}
+.tt td.h{font-family:var(--mono);font-size:16px;font-weight:500;padding:0 8px 0 16px;border-right:1px solid var(--line)}
+.tt td.h::after{content:"";position:absolute;left:0;top:-1px;bottom:-1px;width:8px;background:var(--c)}
+.tt td.c{padding:0 10px}
+.tt .seg{position:relative;height:34px}
+.tt .seg i{position:absolute;top:10px;height:4px;background:var(--coral);border-radius:0}
+.tt .seg i.hol{background:var(--mikan)}
+.tt .seg em{position:absolute;top:16px;line-height:1.4;font-style:normal;font-family:var(--mono);font-size:11px;color:var(--ink2);white-space:nowrap}
+.tt tr.closed .h{color:var(--ink3)}
+.tt tr.cur td.h{color:var(--coral-d)}
+.tt .seg b.pin{position:absolute;top:2px;width:2px;height:20px;background:var(--ink)}
+.tt .seg b.pin::after{content:"いま";position:absolute;left:5px;top:-1px;font-size:10px;font-weight:700;line-height:1;color:var(--ink);white-space:nowrap}
+.tt col.today{background:var(--glass)}
+.legend{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--ink2);margin-top:12px;line-height:1.6}
+.legend i{display:block;width:64px;height:8px;flex:none;background:linear-gradient(to right,#F6B7A4,#FCDDAE,#CFE5F2 40%,#CFE5F2 60%,#F6C4A2,#CFC1E4)}
+
+/* 家を出る前に */
+.kv>div{display:grid;grid-template-columns:5.2em 1fr;gap:12px;padding:16px 0 15px;border-bottom:1px solid var(--hair)}
+.kv>div:first-child{border-top:1px solid var(--line)}
+.kv dt{font-weight:700;font-size:14px}
+.kv dd{font-size:15px;line-height:1.9}
+
+/* お試しの15分（夜明けから朝への線） */
+.route{position:relative;border-top:1px solid var(--line)}
+.route li{position:relative;display:grid;grid-template-columns:60px 22px 1fr;column-gap:10px;padding:18px 0 20px}
+.route li+li{border-top:1px solid var(--hair)}
+.route .tm{font-family:var(--mono);font-size:22px;font-weight:300;line-height:1.2;letter-spacing:-.02em}
+.route .mk{position:relative}
+.route .mk::before{content:"";position:absolute;left:10px;top:-19px;bottom:-21px;width:2px;background:var(--lc)}
+.route li:first-child .mk::before{top:11px}
+.route li:last-child .mk::before{bottom:auto;height:30px}
+.route .mk::after{content:"";position:absolute;left:4px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--mc)}
+.route li:nth-child(1){--mc:#C9B6E0;--lc:linear-gradient(#C9B6E0,#F2A9A0)}
+.route li:nth-child(2){--mc:#F2A9A0;--lc:linear-gradient(#F2A9A0,#F6B98A)}
+.route li:nth-child(3){--mc:#F6B98A;--lc:linear-gradient(#F6B98A,#F39A3D)}
+.route li:nth-child(4){--mc:var(--mikan);--lc:var(--mikan)}
+.route li.end .mk::after{width:18px;height:18px;left:2px;top:4px;background:radial-gradient(closest-side,#FFE2A8,var(--mikan));box-shadow:0 0 18px 4px rgba(243,154,61,.45)}
+.route li.end .tm{color:var(--coral-d)}
+.route h3{font-size:17px;line-height:1.55;font-weight:700}
+.route p{font-size:14.5px;line-height:1.9;color:var(--ink2);margin-top:6px}
+
+/* 料金 */
+.fare{width:100%;border-collapse:collapse}
+.fare th{font-size:11px;letter-spacing:.08em;color:var(--ink2);font-weight:500;text-align:left;padding:0 0 8px;border-bottom:1px solid var(--line)}
+.fare th.n,.fare td.n{text-align:right}
+.fare td{padding:18px 0 16px;border-bottom:1px solid var(--hair);vertical-align:baseline}
+.fare tr.main td{background:rgba(255,213,150,.32)}
+.fare tr.main td:first-child{box-shadow:inset 3px 0 0 var(--mikan);padding-left:12px}
+.fare .nm{font-weight:900;font-size:18px}
+.fare .nm small{display:block;font-size:12px;font-weight:500;color:var(--ink2);line-height:1.6}
+.fare .mn{font-family:var(--mono);font-size:16px;font-weight:400}
+.fare .yen{font-family:var(--mono);font-size:34px;font-weight:300;letter-spacing:-.03em;line-height:1;padding-right:4px}
+.fare .yen span{font-family:var(--sans);font-size:14px;font-weight:700;margin-left:2px;letter-spacing:0}
+.fare tr.main .yen{color:var(--coral-d);font-weight:400}
+
+/* 写真（カラー。朝の光の色にそろえてある） */
+.ph{position:relative;overflow:hidden;background:#F6E3D6}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(155deg,rgba(255,206,160,.28),rgba(255,206,160,0) 45%)}
+.cap{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--ink2);padding-top:8px;border-top:1px solid var(--line);margin-top:8px;letter-spacing:.04em}
+.cap .mono{font-size:11px}
+.room{margin:32px calc(var(--pad) * -1) 0 0}
+.room .ph{aspect-ratio:4/3}
+.room .ph img{object-position:50% 42%}
+.front{margin:34px calc(var(--pad) * -1) 0 18%}
+.front .ph{aspect-ratio:4/5}
+.front .ph img{object-position:50% 30%}
+
+/* 受けられない方 */
+.ng{border-top:1px solid var(--line)}
+.ng li{display:grid;grid-template-columns:22px 1fr;align-items:baseline;padding:12px 0 11px;border-bottom:1px solid var(--hair);font-size:15.5px;font-weight:700;line-height:1.6}
+.ng li::before{content:"";width:10px;height:2px;background:var(--coral);transform:translateY(-5px)}
+
+/* よくある質問 */
+.qa>div{padding:20px 0 19px;border-bottom:1px solid var(--hair)}
+.qa>div:first-child{border-top:1px solid var(--line)}
+.qa dt{font-weight:700;font-size:16px;line-height:1.6;display:grid;grid-template-columns:1.6em 1fr}
+.qa dd{font-size:15px;line-height:1.9;margin-top:6px;display:grid;grid-template-columns:1.6em 1fr}
+.qa dt::before{content:"Q";font-family:var(--mono);color:var(--ink3);font-size:14px}
+.qa dd::before{content:"A";font-family:var(--mono);color:var(--coral-d);font-size:14px;line-height:2}
+
+/* 院長 */
+.dir{display:grid;grid-template-columns:44% 1fr;gap:18px;align-items:end;margin-top:28px}
+.dir .ph{aspect-ratio:3/4;margin-left:calc(var(--pad) * -1)}
+.dir .ph img{object-position:50% 20%}
+.quote{font-size:17px;line-height:1.95;font-weight:700;margin-top:28px;max-width:30em}
+.who{font-size:13px;color:var(--ink2)}
+.who b{display:block;color:var(--ink);font-size:16px}
+
+/* アクセス */
+.ext{margin:30px calc(var(--pad) * -1) 0}
+.ext .ph{aspect-ratio:854/242}
+.ext .cap{padding-left:var(--pad);padding-right:var(--pad)}
+.map{font-size:14px;margin-top:16px;display:inline-block}
+
+/* 終わり（6:15・日が昇りきった空） */
+.end{position:relative;padding:56px 0 64px}
+.end .big{font-size:clamp(104px,30vw,330px);margin:18px 0 0 -.05em}
+.end .big .fc:last-child,.end .big .fc:nth-last-child(2){color:var(--coral-d)}
+.end .hz{margin-top:-6px}
+.end .sky{height:min(360px,96vw);background:linear-gradient(to bottom,rgba(255,236,200,0) 0,rgba(255,236,200,0) 25%,rgba(255,236,200,.55) 100%)}
+.end .sun{--sx:78%;bottom:90px;width:min(110vw,540px);background:radial-gradient(closest-side,#FFF2D2 0,#FFE0A6 8%,rgba(255,214,150,.6) 20%,rgba(255,226,180,.25) 42%,rgba(255,240,220,0) 70%)}
+.end .sun::after{width:12%}
+.end h2{font-size:28px;line-height:1.45;font-weight:900;font-feature-settings:"palt";margin-top:14px}
+
+.lead,.p,.route p,.kv dd,.note,.qa dd,footer{word-break:normal}
+footer{padding:0 0 120px;font-size:13px;line-height:1.9;color:var(--ink2)}
+footer .wrap{border-top:1px solid var(--line);padding-top:26px}
+footer b{color:var(--ink);font-size:15px}
+footer .st-analytics-note{font-size:11px;line-height:1.75;margin-top:16px;max-width:46em}
+footer small{display:block;margin-top:14px;font-family:var(--mono);font-size:11px}
+
+/* スマホの下の固定バー（明るい） */
+.fbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,251,246,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--ink);display:grid;grid-template-columns:1fr auto 54px;height:calc(60px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);border-top:1px solid var(--hair);box-shadow:0 -8px 24px -16px rgba(150,90,80,.35)}
+.fbar a{text-decoration:none;color:inherit;display:flex;align-items:center}
+.fbar .info{padding:0 0 0 14px;gap:10px;font-size:11px;line-height:1.4;color:var(--ink2);white-space:nowrap;min-width:0;overflow:hidden}
+.fbar .info .mono{font-size:21px;color:var(--ink);font-weight:300}
+.fbar .info b{display:block;color:var(--ink);font-size:11.5px;font-weight:700}
+.fbar .go{margin:8px 0;padding:0 14px;gap:9px;font-weight:700;font-size:14px;letter-spacing:.04em;background:var(--coral-d);color:#fff;border-radius:2px;box-shadow:inset 0 -3px 0 var(--mikan)}
+.fbar .go .ic{width:14px;height:14px}
+.fbar .go .ar{width:20px;height:10px}
+.fbar .go .ar path{fill:none;stroke:#fff;stroke-width:1.5}
+.fbar .tel{justify-content:center}
+.fbar .tel svg{width:19px;height:19px;color:var(--coral-d)}
+
+/* 左の時間の目盛り（パソコン）：6:00 → 6:15 */
+.rail{display:none}
+
+@media (min-width:768px){
+  :root{--pad:40px}
+  .hero h1{font-size:42px;width:56%}
+  .hero .machine{width:40vw;top:-120px;right:calc(var(--pad) * -1)}
+  .sec h2{font-size:34px}
+  .end h2{font-size:38px}
+}
+@media (min-width:1024px){
+  :root{--pad:48px}
+  .strip .tel{display:inline;font-size:13px;color:var(--ink);text-decoration:none;font-family:var(--mono)}
+  .fbar{display:none}
+  footer{padding-bottom:40px}
+  .hero{padding-bottom:72px}
+  .hero .big{font-size:clamp(200px,22vw,300px)}
+  .sky{height:620px}
+  .sun{--sx:76%;width:1100px}
+  .hz-in{display:grid;grid-template-columns:repeat(12,1fr);column-gap:32px}
+  .hz-in>*{grid-column:1/8}
+  .hero h1{font-size:50px;width:auto;margin-top:8px}
+  .hero .machine{position:absolute;grid-column:auto;right:4%;left:auto;top:-250px;width:min(29vw,370px)}
+  .hp{margin-top:20px;font-size:13px}
+  .hp b{font-size:40px}
+  .hero .info{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;max-width:900px}
+  .hero .lead{font-size:16px}
+  .hero .rows{margin-top:6px}
+  .sec{padding:64px 0 72px}
+  .sec .grid{grid-template-columns:repeat(12,1fr)}
+  .sec .head{grid-column:1/5;grid-row:1}
+  .sec .body{grid-column:6/13;margin-top:36px;grid-row:1/3}
+  .sec h2{margin-top:36px}
+  .quote{font-size:21px;line-height:1.9}
+  .room{margin:40px 0 0 calc(var(--pad) * -1 - var(--rail))}
+  .front{margin:40px 0 0 calc(var(--pad) * -1 - var(--rail));grid-column:1/5;grid-row:2}
+  .dir{margin-top:36px}
+  .dir .ph{margin-left:calc(var(--pad) * -1 - var(--rail))}
+  .ext{margin:44px calc(var(--pad) * -1) 0 auto;max-width:900px}
+  .end{padding:72px 0 80px}
+  .end .big{font-size:clamp(200px,22vw,300px)}
+  .end .grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:32px}
+  .end .t{grid-column:6/13}
+}
+@media (min-width:1180px){
+  :root{--rail:64px}
+  body{padding-left:var(--rail)}
+  .sky,.below{width:calc(100vw - var(--rail));left:calc(50% - 50vw + var(--rail) / 2)}
+  .rail{display:block;position:fixed;left:0;top:0;bottom:0;width:var(--rail);z-index:10;background:var(--bg);border-right:1px solid var(--hair)}
+  .rail .trk{position:absolute;left:0;width:3px;background:linear-gradient(#C9B6E0,#F2A9A0 30%,#F6B98A 55%,#FFD596 75%,#CFE5F2)}
+  .rail .tick{position:absolute;left:3px;width:8px;height:1px;background:var(--line)}
+  .rail .tick.m{width:16px;background:var(--ink2)}
+  .rail .lb{position:absolute;left:22px;font-family:var(--mono);font-size:11px;color:var(--ink2);transform:translateY(-50%)}
+  .rail .cur{position:absolute;left:0;right:0;height:2px;background:var(--coral-d)}
+  .rail .cur span{position:absolute;left:20px;right:2px;top:-11px;background:var(--bg);line-height:22px;font-family:var(--mono);font-size:13px;color:var(--coral-d);font-weight:500}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .fc.flip,.rise .sun{animation:none}
+  .btn .ar{transition:none}
+}
+</style>
+<!-- st-analytics -->
+<!-- アクセス解析：Google アナリティクス（G-V3ES329JR0・しっとる制作LP共通）。この案は Clarity を入れない -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-V3ES329JR0"></script>
+<script>
+var ST_SKIP = /\/shittoru-lp-samples\//.test(location.pathname);
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+if (!ST_SKIP) { gtag('js', new Date()); gtag('config', 'G-V3ES329JR0'); }
+</script>
+</head>
+<body>
+
+<div class="rail" aria-hidden="true"></div>
+
+<div class="strip">
+  <div class="wrap">
+    <b>よしおか整骨院</b>
+    <span class="place">大阪市大正区鶴町</span>
+    <a class="tel" href="tel:0665551195">06-6555-1195</a>
+    <span class="clock" id="clock" hidden><i id="clocksw"></i>いま <span class="mono" id="clockv"></span></span>
+  </div>
+</div>
+
+<header class="hero rise" id="top">
+  <div class="wrap">
+    <p class="lab"><span class="w">月〜土の受付は</span></p>
+    <p class="big flap" aria-label="6時00分から">6:00</p>
+  </div>
+  <div class="hz">
+    <div class="sky" aria-hidden="true"><span class="sun"></span></div>
+    <div class="below" aria-hidden="true"></div>
+    <div class="wrap">
+      <svg class="wave" data-wave viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 28H1200"/><path class="sig" d="M0 28H1200"/></svg>
+      <div class="hz-in">
+        <img class="machine" src="img/machine.webp" alt="テスラインパクトの本体" width="788" height="977">
+        <h1><span class="w">仕事の前に、</span><span class="w"><span class="nw">15分</span>の</span><span class="w"><span class="nw">トレーニング</span>。</span></h1>
+        <p class="hp"><em>お試し <span class="mono">15</span>分</em><b>1,000<span>円</span></b><span class="w">税込・お一人1回まで</span></p>
+        <div class="cta">
+          <a class="btn" href="https://lin.ee/5jdvd43"><span class="t"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 5.7 2 10.2c0 4 3.4 7.4 8 8.1.3.1.7.2.8.5.1.2.1.6 0 .8l-.1.8c0 .2-.2.9.8.5s5.2-3.1 7.1-5.3C20.4 13.9 22 12.2 22 10.2 22 5.7 17.5 2 12 2z"/></svg><span><span class="nw">LINE</span>で予約する</span></span><svg class="ar" viewBox="0 0 34 10" aria-hidden="true"><path d="M0 5H32M28 1L32 5L28 9"/></svg></a>
+          <a class="tl" href="tel:0665551195"><span class="w">当日のご予約は電話</span><b>06-6555-1195</b></a>
+        </div>
+        <p class="now" data-now></p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="info">
+      <p class="lead">よしおか整骨院では、電磁パルスの機器「<span class="nw">テスラインパクト</span>」で、骨盤底筋・体幹まわりの<span class="nw">トレーニング</span>を受けていただけます。予約制なので、決めた時間に来て、そのまま始められます。</p>
+      <dl class="rows">
+        <div><dt>受付</dt><dd><span class="w">月〜土 <span class="mono">6:00</span>から</span> <small>日・祝は <span class="mono">13:00〜15:00</span>　予約制</small></dd></div>
+        <div><dt>お試し</dt><dd><span class="w"><span class="mono">15</span>分</span>　<span class="w"><span class="mono">1,000</span>円</span> <small>税込・お一人1回まで</small></dd></div>
+        <div><dt>駐車場</dt><dd>あります</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="sec" id="hours" style="--sq:#F6B7A4">
+  <div class="wrap">
+    <div class="bar"><span class="l">受付時刻表</span><span class="r">月〜土 ／ 日・祝</span></div>
+    <div class="grid">
+      <div class="head">
+        <h2><span class="w">月〜土は、</span><span class="w">朝<span class="nw">6時</span>から。</span></h2>
+        <p class="aside">日曜・祝日は <span class="mono nw">13:00〜15:00</span>。すべて予約制です。前日までのご予約は<span class="nw">LINE</span>で、当日のご予約はお電話で受け付けています。</p>
+      </div>
+      <div class="body">
+        <table class="tt" id="tt">
+          <colgroup><col><col data-col="wd"><col data-col="hol"></colgroup>
+          <thead><tr><th>時</th><th>月〜土<small>午前・午後</small></th><th>日・祝<small>午後のみ</small></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="legend"><i></i><span>左の色は、その時刻の空の色です。</span></p>
+        <p class="now" data-now></p>
+        <p class="note">表と「いま」の表示は、曜日と祝日から計算しています。臨時のお休みは反映していません。</p>
+        <div class="cta">
+          <a class="btn" href="https://lin.ee/5jdvd43"><span class="t"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 5.7 2 10.2c0 4 3.4 7.4 8 8.1.3.1.7.2.8.5.1.2.1.6 0 .8l-.1.8c0 .2-.2.9.8.5s5.2-3.1 7.1-5.3C20.4 13.9 22 12.2 22 10.2 22 5.7 17.5 2 12 2z"/></svg><span><span class="nw">LINE</span>で日時を送る</span></span><svg class="ar" viewBox="0 0 34 10" aria-hidden="true"><path d="M0 5H32M28 1L32 5L28 9"/></svg></a>
+          <a class="tl" href="tel:0665551195"><span class="w">当日は電話</span><b>06-6555-1195</b></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="before" style="--sq:#F9C9A0">
+  <div class="wrap">
+    <div class="bar"><span class="l">家を出る前に</span><span class="r">服装・持ち物</span></div>
+    <div class="grid">
+      <div class="head">
+        <h2><span class="w">着替えは</span><span class="w">要りません。</span></h2>
+        <p class="aside">ふだんの服装のまま、お越しください。</p>
+      </div>
+      <div class="body">
+        <dl class="kv">
+          <div><dt>服装</dt><dd>着替えは不要です。ラメ入りの服など、熱を持ちやすい素材は避けてお越しください。</dd></div>
+          <div><dt>金属類</dt><dd>ベルト・時計・車の鍵・ネックレス・指輪などの金属類は、受ける前に外していただきます。</dd></div>
+          <div><dt>お子さま</dt><dd>完全予約制なので、お子さま連れでもお越しいただけます。</dd></div>
+          <div><dt>ケガや痛み</dt><dd>なくても大丈夫です。<span class="nw">トレーニング</span>だけのご利用もできます。</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="trial" style="--sq:#FCDDAE">
+  <div class="wrap">
+    <div class="bar"><span class="l">お試しの15分</span><span class="r">例：6:00 に予約した場合</span></div>
+    <div class="grid">
+      <div class="head">
+        <h2><span class="w"><span class="nw">15分</span>で、</span><span class="w">することは</span><span class="w"><span class="nw">3つ</span>です。</span></h2>
+        <figure class="room">
+          <div class="ph"><img src="img/room.webp" alt="施術スペースに置かれたテスラインパクトとベッド" width="960" height="1300" loading="lazy"></div>
+          <figcaption class="cap"><span>施術スペース</span><span class="mono">2026.07</span></figcaption>
+        </figure>
+      </div>
+      <div class="body">
+        <ol class="route">
+          <li class="start"><span class="tm flap">6:00</span><span class="mk"></span><div><h3><span class="w">はじめに、</span><span class="w">お体の状態と</span><span class="w">ご希望を伺います</span></h3><p>ふだんの過ごし方や、運動の習慣、気になっていること。話しやすいところからで構いません。</p></div></li>
+          <li><span class="tm"></span><span class="mk"></span><div><h3><span class="w"><span class="nw">テスラインパクト</span>で、</span><span class="w"><span class="nw">トレーニング</span>します</span></h3><p>骨盤底筋・体幹まわりのトレーニングを行います。強さは、遠慮なくお伝えください。その場でご相談しながら合わせます。</p></div></li>
+          <li><span class="tm"></span><span class="mk"></span><div><h3><span class="w">最後に、</span><span class="w">通い方を</span><span class="w">一緒に決めます</span></h3><p>続けるかどうか、どのくらいのペースで通うかは、生活のリズムに合わせて一緒に決めます。次の予約は、その場で取らなくても大丈夫です。</p></div></li>
+          <li class="end"><span class="tm flap">6:15</span><span class="mk"></span><div><h3><span class="w">おわり。</span><span class="w">そのまま、</span><span class="w">いつもの一日へ</span></h3><p>出勤前や、家のことが始まる前の時間に。</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="fare" style="--sq:#FFD596">
+  <div class="wrap">
+    <div class="bar"><span class="l">料金</span><span class="r">税込</span></div>
+    <div class="grid">
+      <div class="head">
+        <h2><span class="w">お試しは</span><span class="w"><span class="nw">1,000円</span>。</span></h2>
+        <p class="aside">料金はすべて税込です。</p>
+      </div>
+      <div class="body">
+        <table class="fare">
+          <thead><tr><th>メニュー</th><th>時間</th><th class="n">料金</th></tr></thead>
+          <tbody>
+            <tr class="main"><td class="nm">お試し<small>お一人1回まで</small></td><td class="mn">15分</td><td class="n"><span class="yen">1,000<span>円</span></span></td></tr>
+            <tr><td class="nm">通常</td><td class="mn">30分</td><td class="n"><span class="yen">4,000<span>円</span></span></td></tr>
+          </tbody>
+        </table>
+        <div class="cta">
+          <a class="btn" href="https://lin.ee/5jdvd43"><span class="t"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 5.7 2 10.2c0 4 3.4 7.4 8 8.1.3.1.7.2.8.5.1.2.1.6 0 .8l-.1.8c0 .2-.2.9.8.5s5.2-3.1 7.1-5.3C20.4 13.9 22 12.2 22 10.2 22 5.7 17.5 2 12 2z"/></svg><span><span class="nw">LINE</span>でお試しを予約</span></span><svg class="ar" viewBox="0 0 34 10" aria-hidden="true"><path d="M0 5H32M28 1L32 5L28 9"/></svg></a>
+          <a class="tl" href="tel:0665551195"><span class="w">当日は電話</span><b>06-6555-1195</b></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="machine" style="--sq:#F3E8C4">
+  <div class="wrap">
+    <div class="bar"><span class="l">機器について</span><span class="r">2026.07 導入</span></div>
+    <div class="grid">
+      <div class="head">
+        <h2><span class="w"><span class="nw">テスラインパクト</span>は、</span><span class="w">電磁パルスの</span><span class="w"><span class="nw">トレーニング</span>機器です。</span></h2>
+      </div>
+      <div class="body">
+        <p class="p">2026年7月に導入しました。骨盤底筋や体幹まわりのトレーニングに使います。</p>
+        <p class="p">受けていただく前に、柔道整復師の院長がお体の状態とご希望を伺い、機器を使えない条件に当たらないかを確認します。</p>
+        <dl class="rows" style="margin-top:26px">
+          <div><dt>受け方</dt><dd><span class="w">院長がお体の状態を</span><span class="w">伺ってから始めます</span></dd></div>
+          <div><dt>強さ</dt><dd><span class="w">その場でご相談しながら</span><span class="w">合わせます</span></dd></div>
+          <div><dt>服装</dt><dd><span class="w">着替え不要。</span><span class="w">金属類は外していただきます</span></dd></div>
+        </dl>
+      </div>
+      <figure class="front">
+        <div class="ph"><img src="img/front.webp" alt="テスラインパクトの本体と操作画面" width="960" height="1200" loading="lazy"></div>
+        <figcaption class="cap"><span>本体と操作画面</span><span class="mono">2026.07</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="caution" style="--sq:var(--coral)">
+  <div class="wrap">
+    <div class="bar"><span class="l">受けられない方</span><span class="r">ご予約の前に</span></div>
+    <div class="grid">
+      <div class="head">
+        <h2><span class="w">次に当てはまる方は、</span><span class="w">受けられません。</span></h2>
+        <p class="aside">当てはまるか分からない方は、ご予約の前に<span class="nw">LINE</span>でご相談ください。</p>
+      </div>
+      <div class="body">
+        <ul class="ng">
+          <li><span><span class="w"><span class="nw">ペースメーカー</span>・</span><span class="w">植込み型除細動器を</span><span class="w">お使いの方</span></span></li>
+          <li><span>妊娠中の方</span></li>
+          <li><span>悪性腫瘍（がん）のある方</span></li>
+          <li><span>てんかんの既往がある方</span></li>
+          <li><span>急な炎症や発熱があるとき</span></li>
+          <li><span>血栓症のある方</span></li>
+          <li><span>重い心臓の病気がある方</span></li>
+        </ul>
+        <p class="note">金属のインプラント・ボルトが入っている部位や、月経が近い時期は、注意が必要です（メーカーの取扱説明書より）。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq" style="--sq:#DCEBF0">
+  <div class="wrap">
+    <div class="bar"><span class="l">よくある質問</span><span class="r">Q&amp;A</span></div>
+    <div class="grid">
+      <div class="head">
+        <h2><span class="w">来る前に、</span><span class="w">よく伺うこと。</span></h2>
+      </div>
+      <div class="body">
+        <dl class="qa">
+          <div><dt><span><span class="w">ケガや痛みがなくても、</span><span class="w">行っていいですか？</span></span></dt><dd><span><span class="w">はい。</span><span class="w"><span class="nw">トレーニング</span>だけの</span><span class="w">ご利用もできます。</span></span></dd></div>
+          <div><dt><span>運動が苦手です。</span></dt><dd><span>はじめにお体の状態を伺い、強さはその場でご相談しながら合わせます。</span></dd></div>
+          <div><dt><span>朝6時に行っても大丈夫ですか？</span></dt><dd><span>月〜土は <span class="mono">6:00</span> から受け付けています。前日までに<span class="nw">LINE</span>でご予約ください。</span></dd></div>
+          <div><dt><span>キャンセルはできますか？</span></dt><dd><span><span class="nw">LINE</span>かお電話でご連絡ください。</span></dd></div>
+          <div><dt><span>日曜・祝日も受けられますか？</span></dt><dd><span>日・祝は <span class="mono">13:00〜15:00</span> の受付です。</span></dd></div>
+        </dl>
+        <div class="cta">
+          <a class="btn" href="https://lin.ee/5jdvd43"><span class="t"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 5.7 2 10.2c0 4 3.4 7.4 8 8.1.3.1.7.2.8.5.1.2.1.6 0 .8l-.1.8c0 .2-.2.9.8.5s5.2-3.1 7.1-5.3C20.4 13.9 22 12.2 22 10.2 22 5.7 17.5 2 12 2z"/></svg><span><span class="nw">LINE</span>で相談する</span></span><svg class="ar" viewBox="0 0 34 10" aria-hidden="true"><path d="M0 5H32M28 1L32 5L28 9"/></svg></a>
+          <a class="tl" href="tel:0665551195"><span class="w">電話</span><b>06-6555-1195</b></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="director" style="--sq:#CFE5F2">
+  <div class="wrap">
+    <div class="bar"><span class="l">院長より</span><span class="r">柔道整復師</span></div>
+    <div class="grid">
+      <div class="head">
+        <div class="dir">
+          <div class="ph"><img src="img/director.webp" alt="院長 吉岡 和義" width="480" height="640" loading="lazy"></div>
+          <p class="who"><b>吉岡 和義</b><span class="w">院長・柔道整復師</span></p>
+        </div>
+      </div>
+      <div class="body">
+        <p class="quote">大正区の当院でも、<span class="nw">テスラインパクト</span>を導入しました。<span class="nw">インナーマッスル</span>や体幹を動かす<span class="nw">トレーニング</span>で、いつまでも自分の足で歩きたい、という気持ちに寄りそっていきます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="access" style="--sq:#C8E1F2">
+  <div class="wrap">
+    <div class="bar"><span class="l">アクセス</span><span class="r">大阪シティバス「鶴町三丁目」</span></div>
+    <div class="grid">
+      <div class="head">
+        <h2><span class="w">大正区鶴町の、</span><span class="w">よしおか整骨院。</span></h2>
+        <p class="aside">バス停「鶴町三丁目」から歩いて約<span class="nw">2分</span>。駐車場もあります。</p>
+      </div>
+      <div class="body">
+        <dl class="rows">
+          <div><dt>住所</dt><dd><span class="w">〒551-0023</span> <span class="w">大阪市大正区</span><span class="w">鶴町3-11-19</span></dd></div>
+          <div><dt>受付</dt><dd><span class="w">月〜土 <span class="mono">6:00〜11:30</span></span> <span class="w">／ <span class="mono">15:30〜20:00</span></span><small>日・祝 <span class="mono">13:00〜15:00</span></small></dd></div>
+          <div><dt>ご予約</dt><dd>予約制<small>前日まで <span class="nw">LINE</span>・当日はお電話</small></dd></div>
+          <div><dt>交通</dt><dd><span class="w">大阪シティバス</span><span class="w">「鶴町三丁目」から</span><span class="w">歩いて約<span class="nw">2分</span></span></dd></div>
+          <div><dt>駐車場</dt><dd>あります</dd></div>
+          <div><dt>電話</dt><dd><a href="tel:0665551195" class="mono">06-6555-1195</a></dd></div>
+        </dl>
+        <a class="tl map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%B8%82%E5%A4%A7%E6%AD%A3%E5%8C%BA%E9%B6%B4%E7%94%BA3-11-19" target="_blank" rel="noopener"><span class="w">Googleマップで開く</span><b>→</b></a>
+      </div>
+    </div>
+    <figure class="ext">
+      <div class="ph"><img src="img/exterior.webp" alt="よしおか整骨院の外観と看板" width="854" height="242" loading="lazy"></div>
+      <figcaption class="cap"><span>外観</span><span class="mono">大正区鶴町 3-11-19</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="end" id="end">
+  <div class="wrap">
+    <div class="bar" style="--sq:var(--mikan)"><span class="l">お試しのあと</span><span class="r">6:00 → 6:15</span></div>
+    <p class="big flap" aria-label="6時15分">6:15</p>
+  </div>
+  <div class="hz">
+    <div class="sky" aria-hidden="true"><span class="sun"></span></div>
+    <div class="wrap">
+      <svg class="wave" data-wave viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 28H1200"/><path class="sig" d="M0 28H1200"/></svg>
+      <div class="grid"><div class="t">
+        <h2><span class="w">そのまま、</span><span class="w">いつもの一日へ。</span></h2>
+        <p class="p" style="margin-top:16px">はじめに、お体の状態とご希望を伺います。強さも、通い方も、その場で一緒に決めます。</p>
+        <div class="cta">
+          <a class="btn" href="https://lin.ee/5jdvd43"><span class="t"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 5.7 2 10.2c0 4 3.4 7.4 8 8.1.3.1.7.2.8.5.1.2.1.6 0 .8l-.1.8c0 .2-.2.9.8.5s5.2-3.1 7.1-5.3C20.4 13.9 22 12.2 22 10.2 22 5.7 17.5 2 12 2z"/></svg><span><span class="nw">LINE</span>で予約する</span></span><svg class="ar" viewBox="0 0 34 10" aria-hidden="true"><path d="M0 5H32M28 1L32 5L28 9"/></svg></a>
+          <a class="tl" href="tel:0665551195"><span class="w">当日のご予約は電話</span><b>06-6555-1195</b></a>
+        </div>
+        <p class="now" data-now></p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>よしおか整骨院</b><br>
+    〒551-0023 大阪市大正区鶴町3-11-19<br>
+    TEL <a href="tel:0665551195" class="mono">06-6555-1195</a>
+    <p class="st-analytics-note">当ページは、閲覧の様子を把握し内容を見直すために、Google アナリティクスを利用します。Cookie によりアクセスの状況（閲覧したページやクリック、スクロール）を記録しますが、お名前や連絡先など個人を特定できる情報は取得しません。取り扱いは <a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google</a> のページでご確認いただけます。</p>
+    <small>© 2026 よしおか整骨院</small>
+  </div>
+</footer>
+
+<nav class="fbar" aria-label="予約">
+  <a class="info" href="#hours"><span class="mono">6:00</span><span><b>月〜土の朝から</b>お試し 1,000円</span></a>
+  <a class="go" href="https://lin.ee/5jdvd43"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 5.7 2 10.2c0 4 3.4 7.4 8 8.1.3.1.7.2.8.5.1.2.1.6 0 .8l-.1.8c0 .2-.2.9.8.5s5.2-3.1 7.1-5.3C20.4 13.9 22 12.2 22 10.2 22 5.7 17.5 2 12 2z"/></svg><span><span class="nw">LINE</span>で予約</span><svg class="ar" viewBox="0 0 20 10" aria-hidden="true"><path d="M0 5H18M14 1L18 5L14 9"/></svg></a>
+  <a class="tel" href="tel:0665551195" aria-label="電話する 06-6555-1195"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></a>
+</nav>
+
+<script>
+/* ===== 受付時間の計算（日本時間で計算。node で検算できるよう、画面に触らない関数だけをここに置く） ===== */
+/* @@HOURS_START */
+var HOURS = {
+  weekday: [[360, 690], [930, 1200]],   /* 月〜土 6:00〜11:30／15:30〜20:00（分） */
+  holiday: [[780, 900]]                 /* 日・祝 13:00〜15:00 */
+};
+/* 祝日（内閣府の一覧より。2026〜2028年） */
+var HOLIDAYS = '2026-01-01 2026-01-12 2026-02-11 2026-02-23 2026-03-20 2026-04-29 2026-05-03 2026-05-04 2026-05-05 2026-05-06 2026-07-20 2026-08-11 2026-09-21 2026-09-22 2026-09-23 2026-10-12 2026-11-03 2026-11-23 ' +
+  '2027-01-01 2027-01-11 2027-02-11 2027-02-23 2027-03-21 2027-03-22 2027-04-29 2027-05-03 2027-05-04 2027-05-05 2027-07-19 2027-08-11 2027-09-20 2027-09-23 2027-10-11 2027-11-03 2027-11-23 ' +
+  '2028-01-01 2028-01-10 2028-02-11 2028-02-23 2028-03-20 2028-04-29 2028-05-03 2028-05-04 2028-05-05 2028-07-17 2028-08-11 2028-09-18 2028-09-22 2028-10-09 2028-11-03 2028-11-23';
+var WD = ['日', '月', '火', '水', '木', '金', '土'];
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function hm(min) { return Math.floor(min / 60) + ':' + pad2(min % 60); }
+function dayInfo(msJst) {           /* msJst：日本時間を UTC として表した時刻 */
+  var d = new Date(msJst);
+  var key = d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  var dow = d.getUTCDay();
+  var hol = HOLIDAYS.indexOf(key) >= 0;
+  return { key: key, dow: dow, hol: hol, m: d.getUTCMonth() + 1, d: d.getUTCDate(),
+           type: (dow === 0 || hol) ? 'holiday' : 'weekday' };
+}
+function receptionStatus(nowMs) {
+  var jst = nowMs + 9 * 3600 * 1000;
+  var today = dayInfo(jst);
+  var t = new Date(jst);
+  var cur = t.getUTCHours() * 60 + t.getUTCMinutes();
+  var res = { now: hm(cur), nowMin: cur, todayType: today.type, open: false };
+  var ws = HOURS[today.type];
+  for (var i = 0; i < ws.length; i++) {
+    if (cur >= ws[i][0] && cur < ws[i][1]) { res.open = true; res.until = hm(ws[i][1]); return res; }
+  }
+  for (var off = 0; off < 9; off++) {
+    var info = off === 0 ? today : dayInfo(jst + off * 86400000);
+    var list = HOURS[info.type];
+    for (var j = 0; j < list.length; j++) {
+      if (off === 0 && list[j][0] <= cur) continue;
+      var left = off * 1440 + list[j][0] - cur;
+      var dayLabel = off === 0 ? '今日' : off === 1 ? '明日' : info.m + '/' + info.d;
+      res.next = hm(list[j][0]);
+      res.nextDay = dayLabel + '（' + WD[info.dow] + (info.hol ? '・祝' : '') + '）';
+      res.left = (left >= 60 ? Math.floor(left / 60) + '時間' : '') + (left % 60 || left < 60 ? (left % 60) + '分' : '');
+      res.leftMin = left;
+      return res;
+    }
+  }
+  return res;
+}
+if (typeof module !== 'undefined') module.exports = { receptionStatus: receptionStatus, dayInfo: dayInfo };
+/* @@HOURS_END */
+</script>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* --- 時刻ごとの空の色（淡い色だけ。夜の色は使わない） --- */
+  var SKY = { 6:'#F6B7A4', 7:'#F9C9A0', 8:'#FCDDAE', 9:'#F3E8C4', 10:'#DCEBF0', 11:'#CFE5F2', 12:'#C8E1F2', 13:'#C8E1F2',
+              14:'#CFE5F2', 15:'#DDEAEE', 16:'#F6DFB8', 17:'#F6C4A2', 18:'#EDB5BE', 19:'#CFC1E4' };
+  function skyAt(min) { var h = Math.floor(min / 60); return SKY[h] || (h < 6 ? '#D9CDEA' : '#CFC1E4'); }
+
+  /* --- 受付時刻表をつくる --- */
+  var tb = document.querySelector('#tt tbody');
+  function seg(type, h) {
+    var html = '', ws = HOURS[type];
+    for (var i = 0; i < ws.length; i++) {
+      var s = Math.max(ws[i][0], h * 60), e = Math.min(ws[i][1], h * 60 + 60);
+      if (e <= s) continue;
+      var l = (s - h * 60) / 60 * 100, w = (e - s) / 60 * 100;
+      html += '<i' + (type === 'holiday' ? ' class="hol"' : '') + ' style="left:' + l + '%;width:' + w + '%"></i>';
+      if (s === ws[i][0]) html += '<em style="left:' + l + '%">' + hm(s) + '〜</em>';
+      if (e === ws[i][1]) html += '<em style="right:' + (100 - l - w) + '%">〜' + hm(e) + '</em>';
+    }
+    return html;
+  }
+  var rowsHtml = '';
+  for (var h = 6; h <= 19; h++) {
+    var any = seg('weekday', h) || seg('holiday', h);
+    rowsHtml += '<tr data-h="' + h + '" class="' + (any ? '' : 'closed') + '"><td class="h" style="--c:' + SKY[h] + '">' + h + '</td>' +
+      '<td class="c"><div class="seg" data-t="weekday">' + seg('weekday', h) + '</div></td>' +
+      '<td class="c"><div class="seg" data-t="holiday">' + seg('holiday', h) + '</div></td></tr>';
+  }
+  tb.innerHTML = rowsHtml;
+
+  /* --- いまの時刻 --- */
+  function paint() {
+    var s = receptionStatus(Date.now());
+    var cl = document.getElementById('clock');
+    document.getElementById('clockv').textContent = s.now;
+    document.getElementById('clocksw').style.background = skyAt(s.nowMin);
+    cl.hidden = false;
+    var html = '<span class="k"><i style="background:' + skyAt(s.nowMin) + '"></i>いま</span><span class="v">' + s.now + '</span>';
+    if (s.open) html += '<span class="st open">受付時間中</span><span><span class="mono">' + s.until + '</span> まで</span>';
+    else if (s.next) html += '<span class="st">次の受付</span><span class="w">' + s.nextDay + ' <span class="mono">' + s.next + '</span>から</span><span class="w">あと ' + s.left.replace(/(\d+)/g, '<span class="mono">$1</span>') + '</span>';
+    document.querySelectorAll('[data-now]').forEach(function (el) { el.innerHTML = html; });
+    document.querySelectorAll('#tt col[data-col]').forEach(function (c) {
+      c.classList.toggle('today', (c.getAttribute('data-col') === 'wd') === (s.todayType === 'weekday'));
+    });
+    document.querySelectorAll('#tt tr[data-h]').forEach(function (tr) {
+      var hh = +tr.getAttribute('data-h');
+      var on = Math.floor(s.nowMin / 60) === hh;
+      tr.classList.toggle('cur', on);
+      tr.querySelectorAll('b.pin').forEach(function (b) { b.remove(); });
+      if (on) {
+        var sg = tr.querySelector('.seg[data-t="' + s.todayType + '"]');
+        var b = document.createElement('b'); b.className = 'pin'; b.style.left = ((s.nowMin % 60) / 60 * 100) + '%';
+        sg.appendChild(b);
+      }
+    });
+  }
+  paint();
+  setTimeout(function () { paint(); setInterval(paint, 60000); }, (60 - new Date().getSeconds()) * 1000 + 50);
+
+  /* --- 発車標のように一度だけ切り替わる時刻 --- */
+  function prepFlap(el) {
+    var txt = el.textContent; el.textContent = '';
+    for (var i = 0; i < txt.length; i++) {
+      var sp = document.createElement('span');
+      if (txt[i] === ':') { sp.className = 'colon'; sp.textContent = ':'; }
+      else { sp.className = 'fc'; sp.textContent = txt[i]; sp.setAttribute('data-f', txt[i]); }
+      sp.setAttribute('aria-hidden', 'true');
+      el.appendChild(sp);
+    }
+  }
+  function runFlap(el) {
+    if (reduce) return;
+    el.querySelectorAll('.fc').forEach(function (c, i) {
+      var f = +c.getAttribute('data-f'), steps = 4 + i * 2, n = 0;
+      var v = (f + 10 - steps % 10) % 10;
+      c.textContent = v;
+      setTimeout(function tick() {
+        n++; v = (v + 1) % 10; c.textContent = v;
+        c.classList.remove('flip'); void c.offsetWidth; c.classList.add('flip');
+        if (n < steps) setTimeout(tick, 70);
+      }, 200 + i * 40);
+    });
+  }
+  var flaps = document.querySelectorAll('.flap');
+  flaps.forEach(prepFlap);
+  if ('IntersectionObserver' in window) {
+    var fio = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { fio.unobserve(en.target); runFlap(en.target); } });
+    }, { rootMargin: '0px 0px -15% 0px' });
+    flaps.forEach(function (f) { fio.observe(f); });
+  }
+
+  /* --- 電磁パルスの波形＝地平線（スクロールで静かに動く） --- */
+  var waves = [].slice.call(document.querySelectorAll('[data-wave] .sig'));
+  function wavePath(phase, seed, W) {
+    var d = 'M0 28';
+    for (var x = 0; x <= W; x += 3) {
+      var p = (x + phase * 40 + seed) % 300; if (p < 0) p += 300;
+      var env = p < 120 ? Math.pow(Math.sin(Math.PI * p / 120), 2) : 0;
+      var y = 28 - 20 * env * Math.sin(x * 0.42 + phase);
+      d += 'L' + x + ' ' + y.toFixed(1);
+    }
+    return d;
+  }
+  function drawWaves() {
+    var ph = (window.scrollY || 0) / 260;
+    waves.forEach(function (p, i) {
+      var svg = p.ownerSVGElement, W = Math.max(300, Math.round(svg.getBoundingClientRect().width));
+      if (svg._w !== W) { svg._w = W; svg.setAttribute('viewBox', '0 0 ' + W + ' 56'); svg.querySelector('.base').setAttribute('d', 'M0 28H' + W); }
+      p.setAttribute('d', wavePath(reduce ? 0 : ph, i * 137, W));
+    });
+  }
+  drawWaves();
+
+  /* --- 背景：夜明け前のラベンダー → 朝焼け → 朝の空（ページの位置で少しずつ） --- */
+  var STOPS = [[0, '#EAE4F3'], [0.09, '#F3E4EE'], [0.2, '#FCE7DE'], [0.38, '#FFF0E0'], [0.58, '#FFF7EB'], [0.8, '#F2F6F2'], [1, '#EAF3F9']];
+  function rgb(hex) { return [parseInt(hex.substr(1, 2), 16), parseInt(hex.substr(3, 2), 16), parseInt(hex.substr(5, 2), 16)]; }
+  STOPS.forEach(function (s) { s[2] = rgb(s[1]); });
+  var root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]'), lastBg = '';
+  function drawSky() {
+    var max = root.scrollHeight - window.innerHeight;
+    var r = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    for (var i = 1; i < STOPS.length; i++) if (r <= STOPS[i][0]) break;
+    var a = STOPS[i - 1], b = STOPS[Math.min(i, STOPS.length - 1)];
+    var t = b[0] > a[0] ? (r - a[0]) / (b[0] - a[0]) : 0;
+    var c = a[2].map(function (v, k) { return Math.round(v + (b[2][k] - v) * t); });
+    var hex = '#' + c.map(function (v) { return (v < 16 ? '0' : '') + v.toString(16); }).join('');
+    if (hex !== lastBg) { lastBg = hex; root.style.setProperty('--bg', hex); if (meta) meta.setAttribute('content', hex); }
+  }
+  drawSky();
+
+  /* --- 左の目盛り：ページの位置を 6:00 → 6:15 で表す（パソコンのみ） --- */
+  var rail = document.querySelector('.rail'), cur;
+  function buildRail() {
+    var H = window.innerHeight, top = 70, bot = H - 50, html = '<span class="trk" style="top:' + top + 'px;height:' + (bot - top) + 'px"></span>';
+    for (var m = 0; m <= 15; m++) {
+      var y = top + (bot - top) * m / 15;
+      html += '<span class="tick' + (m % 5 === 0 ? ' m' : '') + '" style="top:' + y + 'px"></span>';
+      if (m % 5 === 0) html += '<span class="lb" style="top:' + y + 'px">6:' + pad2(m) + '</span>';
+    }
+    html += '<span class="cur"><span></span></span>';
+    rail.innerHTML = html; cur = rail.querySelector('.cur');
+    rail._top = top; rail._bot = bot;
+  }
+  function drawRail() {
+    if (!cur || getComputedStyle(rail).display === 'none') return;
+    var max = root.scrollHeight - window.innerHeight;
+    var r = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    cur.style.top = (rail._top + (rail._bot - rail._top) * r - 1) + 'px';
+    cur.firstChild.textContent = '6:' + pad2(Math.floor(r * 15));
+  }
+  buildRail(); drawRail();
+  window.addEventListener('resize', function () { buildRail(); drawRail(); drawWaves(); drawSky(); });
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () { ticking = false; if (!reduce) drawWaves(); drawRail(); drawSky(); });
+  }, { passive: true });
+})();
+</script>
+<script>
+/* 計測：どのボタンが、ページのどこで押されたか／どこまで読まれたかを GA に送る */
+(function(){
+  function send(name, params){ try { if (window.gtag) gtag('event', name, params); } catch(e) {} }
+  function where(el){
+    var s = el.closest('section,header,footer,nav,[id]');
+    if (!s) return 'other';
+    return s.id || (typeof s.className === 'string' && s.className.split(' ')[0]) || s.tagName.toLowerCase();
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a'); if (!a) return;
+    var href = a.getAttribute('href') || '', name;
+    if (/line\.me|lin\.ee/.test(href)) name = 'line_click';
+    else if (href.indexOf('tel:') === 0) name = 'tel_click';
+    else if (href.charAt(0) === '#') name = 'inpage_click';
+    else name = 'link_click';
+    send(name, { position: where(a), label: (a.textContent || a.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 40) });
+  }, true);
+  if ('IntersectionObserver' in window) {
+    var seen = {};
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if (!en.isIntersecting) return;
+        var id = en.target.id || en.target.tagName.toLowerCase();
+        if (seen[id]) return; seen[id] = 1; io.unobserve(en.target);
+        send('section_view', { position: id });
+      });
+    }, { rootMargin: '0px 0px -50% 0px' });
+    document.querySelectorAll('header.hero, section, footer').forEach(function(el){ io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
